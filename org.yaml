@@ -1,0 +1,18 @@
+apiVersion: 1claw/v1
+kind: Chart
+metadata:
+  name: org-as-code-demo
+spec:
+  vaults:
+    # Already exists: named here only so policies can point at it. No new vault is created.
+    - name: leash
+  policies:
+    - vault_ref: leash
+      principal_ref: agent:oac-demo-reader
+      paths: [org-as-code/**]
+      permissions: [read]
+  agents:
+    - name: oac-demo-reader
+      description: Read-only demo agent declared in org.yaml
+    - name: oac-demo-writer
+      description: Added by editing org.yaml

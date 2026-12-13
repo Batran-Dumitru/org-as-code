@@ -1,0 +1,21 @@
+{
+  "name": "org-as-code",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Your 1Claw org as a YAML file: lint it in CI, plan it read-only, apply it with 1claw apply",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "lint": "node scripts/lint.ts org.yaml",
+    "plan": "node --env-file-if-exists=.env scripts/plan.ts org.yaml",
+    "apply": "node --env-file-if-exists=.env node_modules/.bin/1claw apply -f org.yaml",
+    "test": "node --test test/lint.test.ts test/plan.test.ts",
+    "tidy": "node --env-file-if-exists=.env scripts/tidy.ts org.yaml",
+    "smoke": "ONECLAW_SMOKE=1 node --env-file-if-exists=.env --test test/smoke.test.ts"
+  },
+  "dependencies": {
+    "@1claw/cli": "^0.63.3",
+    "@1claw/sdk": "^0.63.6",
+    "yaml": "^2.8.0"
+  }
+}
