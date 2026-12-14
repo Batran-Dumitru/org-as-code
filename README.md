@@ -4,6 +4,15 @@ Your 1Claw org as a YAML file. Lint it in CI, preview it read-only, apply it wit
 
 ![demo](docs/demo.gif)
 
+## Why I built this
+
+_Build log #05._
+
+- **Goal:** My 1Claw org (vaults, agents, policies) as a YAML file that goes through review like code.
+- **Snag:** Every agent that 1claw apply creates is also bound to the default vault with an examples/** policy.
+- **Fix:** Plan runs the read-only diff first, apply only adds (it never prunes), and a tidy step removes the default-vault policy and re-pins the agent. CI lints the file, which holds no secrets.
+- **What I learned:** Know what your provisioning tool adds on its own, and remove it in the same pipeline.
+
 ## How 1Claw is used
 
 | Feature | File | Endpoint or command |
